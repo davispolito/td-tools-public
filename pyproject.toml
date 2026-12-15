@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "td-tools"
+version = "0.8.1"
+description = "TouchDesigner Python helpers for extension development."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "docs/third-party-notices.md"]
+authors = [{name = "Davis Polito"}]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/davispolito/td-tools-public"
+Documentation = "https://github.com/davispolito/td-tools-public/wiki"
+Issues = "https://github.com/davispolito/td-tools-public/issues"
+
+[project.optional-dependencies]
+config = ["pyyaml>=6.0"]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
+[tool.setuptools.package-data]
+td_tools = ["py.typed"]
