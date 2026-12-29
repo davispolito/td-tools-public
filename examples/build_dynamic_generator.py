@@ -15,7 +15,7 @@ and the operators in the next.
 Use, in TouchDesigner (td_tools must be importable). In the Textport, replace
 the placeholder path with this file's path:
 
-    exec(open('examples/build_0062_dynamic_generator.py').read())
+    exec(open('examples/build_dynamic_generator.py').read())
     comp = Build(ui.panes.current.owner)      # builds in the network you are viewing
 
 Build() never saves your project and writes no file. It refuses to replace an

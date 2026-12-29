@@ -1,14 +1,14 @@
 # API: NoNodeMixin
 
 `NoNodeMixin` lets an extension react to CHOP, DAT, parameter and keyboard
-events without hand-built Execute DATs. You register a Python callback. td-tools
+events without hand-built [Execute DATs](https://docs.derivative.ca/Execute_DAT). You register a Python callback. td-tools
 creates and configures the Execute DATs for you ([CHOP Execute DAT](https://docs.derivative.ca/CHOP_Execute_DAT),
 [DAT Execute DAT](https://docs.derivative.ca/DAT_Execute_DAT),
 [Parameter Execute DAT](https://docs.derivative.ca/Parameter_Execute_DAT) and
 [Keyboard In DAT](https://docs.derivative.ca/Keyboard_In_DAT)), and routes each
 event back to your extension instance.
 
-Source: [`src/td_tools/nonode.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.1/src/td_tools/nonode.py)
+Source: [`src/td_tools/nonode.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.2/src/td_tools/nonode.py)
 
 ```python
 from td_tools import NoNodeMixin
@@ -221,7 +221,7 @@ RegisterKeyboardShortcut(shortcut: str, callback: Callable[..., Any]) -> None
 The callback is called with **no arguments**.
 
 Side effects: creates or updates `nonodeKeyboardIn` (Keyboard In DAT) and
-`nonodeKeyboardIn_callbacks` (Text DAT). The Keyboard In DAT's `shortcuts`
+`nonodeKeyboardIn_callbacks` ([Text DAT](https://docs.derivative.ca/Text_DAT)). The Keyboard In DAT's `shortcuts`
 parameter lists all registered shortcuts, separated by spaces.
 
 ### DeregisterKeyboardShortcut
@@ -347,7 +347,7 @@ Treat these as read-only. Names that start with `_` are private.
 - **Threading:** callbacks run on TD's main thread, during cook, from Execute
   DATs. Do not call `Register*` from a background thread.
 - **TDN import:** if the owner sits inside a TDN-externalized COMP, its children
-  can be rebuilt after `onInitTD`. Wait until the target children exist before
+  can be rebuilt after [`onInitTD`](https://docs.derivative.ca/Extensions). Wait until the target children exist before
   registering callbacks. If the import replaces them, register against the
   rebuilt operators.
 

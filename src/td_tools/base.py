@@ -340,15 +340,24 @@ class BaseEXT:
                 self._set_dat_active(dat, False)
                 dat.destroy()
 
-    @staticmethod
-    def _prime_exec_dat(dat) -> None:
-        """Force one cook so a new Parameter Execute DAT starts watching pulses.
+    def _prime_exec_dat(self, dat) -> None:
+        """Cook a new Parameter Execute DAT once so it starts watching pulses.
 
-        Live TD (2025.33230) drops pulses fired before the DAT's first cook;
-        value changes cook it themselves, pulses do not (task 0046).
+        TD drops pulses fired before the DAT's first cook; value changes cook it
+        themselves, pulses do not (task 0046). While TD is still constructing
+        the extension, that cook reads the owner's unfinished extension. TD then
+        reports a cook dependency loop and the DAT delivers nothing, so the cook
+        waits one frame (task 0066).
         """
+        if getattr(self.ownerComp, "extensionsReady", True):
+            self._cook_exec_dat(dat)
+        else:
+            run("args[0](args[1])", self._cook_exec_dat, dat, delayFrames=1)
+
+    @staticmethod
+    def _cook_exec_dat(dat) -> None:
         cook = getattr(dat, "cook", None)
-        if cook is None:
+        if cook is None or not getattr(dat, "valid", True):
             return
         try:
             cook(force=True)

@@ -21,3 +21,5 @@
 [Parameters](Skill-parameters) · [Callbacks](Skill-callbacks) · [Presets](Skill-presets)
 
 [CHOPs](Skill-nonode) · [Sequences](Skill-sequence) · [Config](Skill-config)
+
+[Benchmarking](Skill-benchmarking)

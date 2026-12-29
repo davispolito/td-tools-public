@@ -12,7 +12,7 @@ deliver those changes.
 from td_tools import BaseEXT
 ```
 
-Source: [`src/td_tools/base.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.1/src/td_tools/base.py)
+Source: [`src/td_tools/base.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.2/src/td_tools/base.py)
 
 Related pages: [API-Callbacks](API-Callbacks) (hook names and arities),
 [API-Parameters](API-Parameters), [API-Sequences](API-Sequences),
@@ -83,7 +83,7 @@ All arguments after `myop` are keyword-only.
 | `myop` | required | The owner COMP. Stored as `self.Me` and `self.ownerComp`. |
 | `par_callback_on` | `False` | `True` creates or reuses generated Parameter Execute DATs. `False` sets existing generated DATs to inactive. It never deletes them. See [Callback DAT topology](#callback-dat-topology). |
 | `expose_public` | `False` | `True` capitalizes generated names: `Eval<Par>`, `Par<Par>`, `EvalGroup<G>`, `ParGroup<G>`, and hook names `OnPar<Par>`, `OnValueChange`, and so on. |
-| `defer_ready` | `True` | If the class defines `OnExtensionsReady`, schedule `me.OnExtensionsReady()` one frame later with `run(..., delayFrames=1, fromOP=myop)`. `False` never calls it. |
+| `defer_ready` | `True` | If the class defines `OnExtensionsReady`, schedule `me.OnExtensionsReady()` one frame later with [`run(..., delayFrames=1, fromOP=myop)`](https://docs.derivative.ca/Td_Module). `False` never calls it. |
 | `enable_properties` | `True` | `False` creates no `eval`/`par` properties. |
 | `enable_parGroups` | `True` | Group properties and the group DAT. `False` skips both. |
 | `enable_seq` | `True` | Sequence properties, the sequence DAT and sequence dispatch. `False` skips them. |
@@ -167,7 +167,7 @@ create them later, call [`HandleCustomParsChanged()`](#handlecustomparschanged).
 | `CALLBACK_DAT_OFFSETS` | `extParExec (0, -200)`, `extParGroupExec (200, -200)`, `extSeqParExec (400, -200)` | Sibling helper layout. |
 
 Treat these constants as read-only. Generated DAT code and expressions depend
-on them. Changing them in a subclass is not tested.
+on them. Changing them in a subclass is not supported.
 
 ## Generated parameter properties
 
@@ -580,8 +580,9 @@ DATs get their code back.
 Each Parameter Execute DAT watches the owner (`op` and `ops`), with *Custom* on
 and *Built-in* off. Its `pars` parameter is an expression built on
 [`tdu.tryExcept(...)`](https://docs.derivative.ca/TDU_Class) that lists the
-selected parameter names. After setup, BaseEXT forces one cook, because a new
-DAT drops pulses before its first cook.
+selected parameter names. After setup, BaseEXT cooks the
+DAT once, because a new DAT drops pulses before its first cook. While TD is
+still constructing the extension, that cook waits one frame.
 
 ### Sibling mode (default)
 
@@ -614,12 +615,11 @@ members are also selected by `extParExec`. Package mode does not do it.
 - On value change or pulse, the DAT calls `getattr(comp, par.name)()` when the
   owner COMP has an attribute with the parameter's exact name. For a parameter
   `Connect`, define a promoted method `Connect(self)`.
-- On expression or export change, it calls the same method with `(par, val, prev)`.
 - BaseEXT hooks such as `onParConnect` are not called in this mode.
 
-Value-change delivery in direct mode is not tested. The generated
-`onValueChange` takes `(par, val, prev)`, while the other generated DATs use
-`(par, prev)`.
+The method receives no arguments. Read the new value from the parameter, for
+example `self.ownerComp.par.Speed.eval()`. An expression that changes the value
+also calls it.
 
 ### Package mode
 
@@ -661,4 +661,3 @@ override them.
 - Properties live on the class. See [Generated parameter properties](#generated-parameter-properties).
 - `BaseEXT` defines no `onInitTD` or `onDestroyTD`. It does not delete generated DATs.
 - Sibling mode can deliver group-member values twice. See [Sibling mode](#sibling-mode-default).
-- Direct-mode value changes are not tested.

@@ -1,6 +1,6 @@
 ---
 name: td-tools-sequence
-description: Generate and update operators from a TouchDesigner parameter sequence with td-tools, using the safe deferred pattern. Covers SeqTemplate, SyncSequenceFromNames, MonitorSequence, a BaseEXT class declared network_generating=True, postInit-time setup, SuspendCallbacks and the TOX-not-TDN rule for generator controllers. Use when asked for a dynamic list of items, a parameter sequence that creates or removes operators, or when a sequence edit crashes or corrupts blocks.
+description: Generate and update operators from a TouchDesigner parameter sequence with td-tools, using the safe deferred pattern. Covers SeqTemplate, SyncSequenceFromNames, MonitorSequence, a BaseEXT class marked network_generating = True, postInit-time setup, SuspendCallbacks and the TOX-not-TDN rule for generator controllers. Use when asked for a dynamic list of items, a parameter sequence that creates or removes operators, or when a sequence edit crashes or corrupts blocks.
 ---
 
 # td-tools: dynamic sequences and generated operators
@@ -15,13 +15,13 @@ Use this skill when a COMP keeps a list of items as a native parameter sequence 
 
 ## Requirements
 
-- td-tools v0.8.1 importable in TouchDesigner. Check: `import td_tools; print(td_tools.__file__)`. If it fails, stop and send the user to the [Installation page](https://github.com/davispolito/td-tools-public/wiki/Installation). td-tools is not on PyPI. **Never run `pip`, `uv` or any environment manager yourself.**
+- td-tools v0.8.2 importable in TouchDesigner. Check: `import td_tools; print(td_tools.__file__)`. `importlib.metadata.version('td-tools')` gives the version of an installed package. If it fails, stop and send the user to the [Installation page](https://github.com/davispolito/td-tools-public/wiki/Installation). td-tools is not on PyPI. **Never run `pip`, `uv` or any environment manager yourself.**
 - Python 3.11 or newer. Written for TouchDesigner 2025.33550 on macOS. Windows and other builds are not covered: read parameter names from the live operator and report differences.
 - A way to run Python in the user's TouchDesigner (a tool you were given, or the user pasting into the Textport).
 
 ## The safe pattern (hard rules)
 
-1. **Declare the class `network_generating=True`.** `class DynamicGeneratorExt(BaseEXT, network_generating=True)` states that the extension creates or synchronizes sequences or operators. Use it on every extension that does. It does not replace rules 2 to 4.
+1. **Mark the class with `network_generating = True`.** This class attribute states that the extension creates or synchronizes sequences or operators. Use it on every extension that does. It does not replace rules 2 to 4.
 2. **No structural work in `__init__`.** Do not create or sync a sequence while the extension initializes. In `__init__` store `self.ownerComp` and plain state only.
 3. **Defer setup to `postInit`.** `onInitTD` schedules it: `run('args[0].postInit()', self, delayFrames=5)`. `postInit` creates the sequence with `SeqTemplate(...).createPar(page)` (create-only, safe to repeat), then calls `BaseEXT.__init__`. Until it has run, BaseEXT methods such as `SuspendCallbacks()` do not work, so keep a ready flag and queue early requests.
 4. **Never change sequence structure inside a parameter callback.** Defer with `run(..., delayFrames=1)`. A pulse handler only calls `SetItems`, which schedules the edit.
@@ -52,7 +52,9 @@ import re
 from td_tools import BaseEXT, ParTemplate, SeqTemplate, SyncSequenceFromNames
 
 
-class DynamicGeneratorExt(BaseEXT, network_generating=True):
+class DynamicGeneratorExt(BaseEXT):
+    network_generating = True
+
     def __init__(self, ownerComp):
         # Inert on purpose: no sequence, parameter or operator work while a file loads.
         self.ownerComp = ownerComp

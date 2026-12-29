@@ -14,7 +14,7 @@ Use this skill to put a td-tools extension on a Base COMP and expose controls as
 
 ## Requirements
 
-- td-tools v0.8.1 importable in TouchDesigner. Check in the Textport: `import td_tools; print(td_tools.__file__)`. If it fails, stop and send the user to the [Installation page](https://github.com/davispolito/td-tools-public/wiki/Installation). td-tools is not on PyPI. **Never run `pip`, `uv` or any environment manager yourself.**
+- td-tools v0.8.2 importable in TouchDesigner. Check in the Textport: `import td_tools; print(td_tools.__file__)`. `importlib.metadata.version('td-tools')` gives the version of an installed package. If it fails, stop and send the user to the [Installation page](https://github.com/davispolito/td-tools-public/wiki/Installation). td-tools is not on PyPI. **Never run `pip`, `uv` or any environment manager yourself.**
 - Python 3.11 or newer (TouchDesigner's own). Written for TouchDesigner 2025.33550 on macOS. Windows and other builds are not covered: read parameter names from the live operator and report any difference.
 - A way to run Python in the user's TouchDesigner: a tool you were given, or the user pasting your code into the Textport. Nothing else is needed.
 

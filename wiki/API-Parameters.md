@@ -8,7 +8,7 @@ create them on a custom page.
 from td_tools import ParTemplate, SeqTemplate
 ```
 
-Source: [`src/td_tools/parhelper.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.1/src/td_tools/parhelper.py)
+Source: [`src/td_tools/parhelper.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.2/src/td_tools/parhelper.py)
 
 Runtime labels (**Offline**, **TD, extension**) mean the same as on
 [API-BaseEXT](API-BaseEXT#how-to-read-the-examples). Offline examples use

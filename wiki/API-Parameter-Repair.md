@@ -7,7 +7,7 @@ two steps:
 1. `inspect_broken_pars` only reports. It does not call parameter setters.
 2. `clear_broken_pars` scans again and clears only failures it confirms again.
 
-Source: [`src/td_tools/params.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.1/src/td_tools/params.py)
+Source: [`src/td_tools/params.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.2/src/td_tools/params.py)
 
 ```python
 from td_tools import inspect_broken_pars, clear_broken_pars, BrokenPar, ParIssue, ClearBrokenParsReport

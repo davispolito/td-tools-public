@@ -15,9 +15,9 @@ from td_tools import (on_parameter, on_group, on_sequence_member,
                       on_sequence_block, on_value_change, on_pulse)
 ```
 
-Sources: [`src/td_tools/callbacks.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.1/src/td_tools/callbacks.py),
-dispatch in [`src/td_tools/base.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.1/src/td_tools/base.py#L409-L504),
-arity in [`base.py` `_call_by_arity`](https://github.com/davispolito/td-tools-public/blob/v0.8.1/src/td_tools/base.py#L1171-L1205).
+Sources: [`src/td_tools/callbacks.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.2/src/td_tools/callbacks.py),
+dispatch in [`src/td_tools/base.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.2/src/td_tools/base.py#L409-L504),
+arity in [`base.py` `_call_by_arity`](https://github.com/davispolito/td-tools-public/blob/v0.8.2/src/td_tools/base.py#L1171-L1205).
 
 Runtime labels (**Offline**, **TD, extension**) mean the same as on
 [API-BaseEXT](API-BaseEXT#how-to-read-the-examples).

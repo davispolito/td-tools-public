@@ -16,7 +16,7 @@ Use this skill to give a project one hand-written `config.yaml` whose values cha
 
 ## Requirements
 
-- td-tools v0.8.1 importable in TouchDesigner. Check: `import td_tools; print(td_tools.__file__)`. If it fails, stop and send the user to the [Installation page](https://github.com/davispolito/td-tools-public/wiki/Installation). td-tools is not on PyPI. **Never run `pip`, `uv` or any environment manager yourself.**
+- td-tools v0.8.2 importable in TouchDesigner. Check: `import td_tools; print(td_tools.__file__)`. `importlib.metadata.version('td-tools')` gives the version of an installed package. If it fails, stop and send the user to the [Installation page](https://github.com/davispolito/td-tools-public/wiki/Installation). td-tools is not on PyPI. **Never run `pip`, `uv` or any environment manager yourself.**
 - Python 3.11 or newer. Written for TouchDesigner 2025.33550 on macOS. Windows and other builds are not covered.
 - PyYAML, from the `config` extra (`td-tools[config]`). Check `import yaml` in the Textport. If it is missing, tell the user to add the extra through their environment manager. Do not install it.
 - A **saved** project: `config.yaml` lives in the project folder beside the `.toe`.
@@ -51,6 +51,8 @@ Nested mappings merge key by key with the mode section winning. Lists and scalar
 
 ## Rules
 
+Below, `ext` is short for the extension instance: `ext = comp.ext.EnvironmentConfigExt`. `comp.ext.Config` does not exist.
+
 1. **Never overwrite an existing `config.yaml` or `config.state.yaml`.** Create `config.yaml` only when absent. If one exists, show it to the user and ask before changing it.
 2. **Top-level `vars:` only selects the mode.** Put values to apply in `default.vars` or `<mode>.vars`. They are stored on the root operator with `store()` and appear in `ext.Config['vars']`.
 3. **Three readers, three answers when `MODE` is unset.** `ext.Mode` is the raw value (`'${MODE}'` or `''`). `ext.CurrentMode()` and the state file use `'default'`. The merged values are the same (`default` only). Use `CurrentMode()` for the real mode name.
@@ -59,7 +61,7 @@ Nested mappings merge key by key with the mode section winning. Lists and scalar
 6. **Wait for the constructor's reloads.** After a start, `postInit` runs about one and five frames later. Read results after at least six frames.
 7. **`apply_config` writes with `.val`**, which switches a parameter to constant mode and removes its expression, and each `store()` can trigger recooks. Prefer `vars` plus reading `ext.Config` or `project_config()`. Never write absolute operator paths in `config.yaml`. If you need `ops:`, pass your own `op_fn` to `apply_config`.
 8. **Per-mode state.** `ext.SetProjectState(key, value)` and `ext.GetProjectState(key, default)` read and write the active mode's section of `config.state.yaml`. Switching modes switches sections; nothing is lost. `SetOpState` / `GetOpState` do the same per operator.
-9. **Cleanup is explicit.** `apply_config` stores values on the root operator. Remove them with `root.unstore(...)` when undoing the example.
+9. **Cleanup is explicit.** `apply_config` stores the `vars` values on the project root, `op('/')`, not on the network you are in. When undoing the example, remove exactly those keys: `op('/').unstore('RESX', 'SHOWNAME')`.
 10. **Editor setup is opt-in and off by default.** `ConfigLoaderEXT` carries the controls `Vscodesetup` (toggle, default off), `Vscoderefresh` (pulse) and `Vscodestatus` (read-only), and the method `SetupVSCode(dry_run=True)`. Do not turn `Vscodesetup` on, and do not change workspace files or global editor settings, unless the user asks. To show what it would do, call `SetupVSCode(dry_run=True)` and read `Vscodestatus`. A dry run writes nothing. Manual setup is described on the [VS Code Setup page](https://github.com/davispolito/td-tools-public/wiki/VS-Code-Setup).
 11. **Reference operators relatively.** Do not overwrite existing operators, and do not save or restart the user's project.
 

@@ -4,11 +4,11 @@
 
 The state file has one section per mode. Each section holds project-wide settings and per-operator settings. [PresetMixin](API-PresetMixin#identity) keeps each owner's current preset here, so the identity survives `.tox` rebuilds and [storage](https://docs.derivative.ca/OP_Class) loss, and each mode remembers its own preset.
 
-The module functions need no COMP and no start order. They find files through `project.folder`.
+The module functions need no COMP and no start order. They find files through [`project.folder`](https://docs.derivative.ca/Project_Class).
 
 The config concept (a `default` section plus per-mode sections) is credited to Volvox Labs ([video](https://www.youtube.com/watch?v=k_1iM8GEbvk)). See [Attribution](Attribution).
 
-Source: [`src/td_tools/config.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.1/src/td_tools/config.py)
+Source: [`src/td_tools/config.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.2/src/td_tools/config.py)
 
 ```python
 from td_tools.config import (

@@ -1,26 +1,26 @@
 # Walkthrough: parameter controller (`td-tools-parameters`)
 
-Build a Base COMP whose custom parameters change an output channel.
+Build a [Base COMP](https://docs.derivative.ca/Base_COMP) whose custom parameters change an output channel.
 
-- Skill: [`skills/td-tools-parameters/SKILL.md`](https://github.com/davispolito/td-tools-public/blob/v0.8.1/skills/td-tools-parameters/SKILL.md)
-- Example build script: [`examples/build_0062_parameter_controller.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.1/examples/build_0062_parameter_controller.py) (public repository [`davispolito/td-tools-public`](https://github.com/davispolito/td-tools-public), tag `v0.8.1`)
+- Skill: [`skills/td-tools-parameters/SKILL.md`](https://github.com/davispolito/td-tools-public/blob/v0.8.2/skills/td-tools-parameters/SKILL.md)
+- Example build script: [`examples/build_parameter_controller.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.2/examples/build_parameter_controller.py) (public repository [`davispolito/td-tools-public`](https://github.com/davispolito/td-tools-public), tag `v0.8.2`)
 - Next: [Skill-callbacks](Skill-callbacks)
 
-**About the prompt.** The prompt below is a reproducible starting point, not a recorded session. Agent wording and exact commands vary. The observable behavior under *Expected behavior* should not.
+Agents word and order their work differently each time. Judge the result by *Expected behavior*.
 
 ## Install and invoke
 
 Copy the skill folder into your project. Claude Code reads `.claude/skills/`. Codex, Cursor and Gemini CLI read `.agents/skills/`.
 
 ```sh
-git clone --depth 1 --branch v0.8.1 https://github.com/davispolito/td-tools-public.git
+git clone --depth 1 --branch v0.8.2 https://github.com/davispolito/td-tools-public.git
 mkdir -p .claude/skills
 cp -Rn td-tools-public/skills/td-tools-parameters .claude/skills/
 ```
 
 `-n` keeps any file that already exists, so compare before replacing an older copy. The agent finds the skill from its `description`. Invoke it explicitly with `/td-tools-parameters` (Claude Code) or by writing "Use the td-tools-parameters skill".
 
-**Required tools:** a way to run Python in your open TouchDesigner (an MCP or similar control tool, or you pasting into the Textport). **Versions:** td-tools v0.8.1, Python 3.11 or newer, TouchDesigner 2025.33550 on macOS. See [Installation](Installation).
+**Required tools:** a way to run Python in your open TouchDesigner (an MCP or similar control tool, or you pasting into the [Textport](https://docs.derivative.ca/Textport)). **Versions:** td-tools v0.8.2, Python 3.11 or newer, TouchDesigner 2025.33550 on macOS. See [Installation](Installation).
 
 ## Copyable prompt
 
@@ -52,7 +52,7 @@ The agent does these. You can too.
 2. Paste `wire_extension` and the `ParameterControllerExt` source from the skill, then run the two snippets in its *Workflow* section.
 3. Wait about six frames.
 
-To get the reference build instead, run the example script: `exec(open('PATH/TO/examples/build_0062_parameter_controller.py').read())` then `ref = Build(net, 'ParameterControllerRef')`.
+To get the reference build instead, run the example script: `exec(open('PATH/TO/examples/build_parameter_controller.py').read())` then `ref = Build(net, 'ParameterControllerRef')`.
 
 ## Expected behavior
 
@@ -84,11 +84,12 @@ Wait a few frames between a change and `show()`: callbacks arrive on the next fr
 net.op('ParameterController').destroy()
 ```
 
-Package mode keeps the callback operators inside the COMP, so nothing else remains. Delete any scratch Text DAT you pasted the helper into. Do not save the project unless you want to keep the result.
+Package mode keeps the callback operators inside the COMP, so nothing else remains. Delete any scratch [Text DAT](https://docs.derivative.ca/Text_DAT) you pasted the helper into. Do not save the project unless you want to keep the result.
 
 ## Portable example
 
-`examples/build_0062_parameter_controller.py` builds the corresponding example. `ExportTox(comp, path)` saves it as `ParameterController.tox` at the path you give and refuses to overwrite an existing file. Use the example when you want a known-good copy to compare with what an agent built.
+The finished component is in the [example download](https://github.com/davispolito/td-tools-public/releases/download/v0.8.2/td-tools-snippets.zip).
+`examples/build_parameter_controller.py` builds the corresponding example. `ExportTox(comp, path)` saves it as `ParameterController.tox` at the path you give and refuses to overwrite an existing file. Use the example when you want a known-good copy to compare with what an agent built.
 
 ## If a tool is missing
 

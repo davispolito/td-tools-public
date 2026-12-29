@@ -2,7 +2,7 @@
 
 Set up VS Code so Pylance can complete three things:
 
-1. the TouchDesigner API (`op`, `me`, `parent`, `COMP`, `Par`, ...),
+1. the TouchDesigner API (`op`, `me`, `parent`, `COMP`, [`Par`](https://docs.derivative.ca/Par_Class), ...),
 2. the td-tools API (`BaseEXT`, `ParTemplate`, ...),
 3. your extension, including the `evalX`/`parX` properties BaseEXT creates.
 
@@ -24,8 +24,7 @@ On this page:
 
 - VS Code with the Microsoft **Python** and **Pylance** extensions.
 - A TouchDesigner build that ships the TDI library. Derivative documents TDI
-  from build **2025.30000**. td-tools stub output was checked live on
-  2025.32820 and 2025.33550. Confirm on your build.
+  from build **2025.30000**.
 - td-tools installed for the project ([Installation](Installation)).
 - A `ConfigLoaderEXT` extension on a COMP ([API-Config](API-Config)). Its
   `config.yaml` can be empty; the editor setup does not read it.
@@ -39,7 +38,7 @@ you opt in.
 |---|---|
 | **VS Code Setup** (`Vscodesetup`) | Off by default. On: write and keep up to date the project workspace, `typings/` and extension stubs. |
 | **Refresh VS Code Setup** (`Vscoderefresh`) | Run the setup again now, for example after adding custom parameters. Does nothing while the checkbox is off. |
-| **VS Code Status** (`Vscodestatus`) | Read-only result of the last run, with the number of notes. The full report is in the Textport and in the COMP's storage key `vscode_setup`. |
+| **VS Code Status** (`Vscodestatus`) | Read-only result of the last run, with the number of notes. The full report is in the [Textport](https://docs.derivative.ca/Textport) and in the COMP's storage key `vscode_setup`. |
 
 1. Tick **VS Code Setup**.
 2. Read **VS Code Status**. `updated` or `up to date` means the files are in
@@ -53,7 +52,7 @@ What the checkbox does, in order:
 
 | Step | Result |
 |---|---|
-| Interpreter | Sets `python.defaultInterpreterPath` to TD's `app.pythonExecutable`. |
+| Interpreter | Sets `python.defaultInterpreterPath` to TD's [`app.pythonExecutable`](https://docs.derivative.ca/App_Class). |
 | TD build and TDI | Notes a build older than 2025.30000 and a TDI library it cannot find beside the interpreter (a best-effort check, reported as a note). |
 | Analysis paths | Adds the folder `td_tools` is imported from (the checkout's `src` for an editable install) unless TD's own Python already sees it, and `<project>/.venv`'s `site-packages` when that folder exists. Entries already present are not repeated. |
 | Typings | Creates `typings/__builtins__.pyi` beginning with `from tdi import *`, and sets `python.analysis.stubPath` to `typings/` if it is unset. |
@@ -224,7 +223,7 @@ super().__init__(ownerComp, par_callback_on=True, enable_stubs=True)
 
 Reinitialize the extension. Details: [API-Typing-Stubs](API-Typing-Stubs).
 
-**4. Write the workspace file.** With td-tools (current source), inside TD:
+**4. Write the workspace file.** Inside TD:
 
 ```python
 from td_tools import devtools
@@ -275,10 +274,8 @@ Pylance reports the stub path as missing; generating a stub (step 3) creates it.
 
 ## Platform notes
 
-| Platform | Status |
-|---|---|
-| macOS | Use the interpreter from the TouchDesigner build that runs the project. |
-| Windows | **Untested.** td-tools code handles Windows paths (drive letters, case-insensitive comparison, `Lib\site-packages`), but no Windows run has been done. |
+These steps are written for macOS. Use the interpreter from the TouchDesigner
+build that runs the project.
 
 ## Background and credits
 

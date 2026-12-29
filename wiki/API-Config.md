@@ -9,7 +9,7 @@ td-tools never writes `config.yaml`.
 
 The idea of one config file with a `default` section and one section per mode, picked by a mode variable, comes from Volvox Labs ([video](https://www.youtube.com/watch?v=k_1iM8GEbvk)). See [Attribution](Attribution).
 
-Source: [`src/td_tools/config.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.1/src/td_tools/config.py)
+Source: [`src/td_tools/config.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.2/src/td_tools/config.py)
 
 ## Requirements and imports
 
@@ -160,7 +160,7 @@ Apply a merged config to the runtime. It handles three sections, in this order:
 
 **Returns** `None`.
 
-**Raises:** errors from `op_fn`, `store`, or parameter assignment are not caught. An `ops` entry that is not a mapping raises `AttributeError`.
+**Raises:** errors from `op_fn`, [`store`](https://docs.derivative.ca/Storage), or parameter assignment are not caught. An `ops` entry that is not a mapping raises `AttributeError`.
 
 **Side effects:** changes project/ui attributes, root storage (each `store()` can trigger recooks) and parameter values.
 
@@ -196,7 +196,7 @@ project_config() -> dict[str, Any]
 
 Return `config.yaml` merged for the active mode, without a config COMP and without applying anything.
 
-- The file is `project.folder/config.yaml`. In TouchDesigner, `project.folder` is the folder of the `.toe`. Offline it is `td_mock.project.folder`.
+- The file is `project.folder/config.yaml`. In TouchDesigner, [`project.folder`](https://docs.derivative.ca/Project_Class) is the folder of the `.toe`. Offline it is `td_mock.project.folder`.
 - `${VAR}` uses `os.environ` only. There is no `env` argument.
 - The mode is `current_mode()`. When it is `"default"`, only the `default` section is used.
 - The result has no `"_mode"` key.
@@ -245,8 +245,6 @@ class ConfigLoaderEXT(BaseEXT):
 ```
 
 A [BaseEXT](API-BaseEXT) [extension](https://docs.derivative.ca/Extensions) that loads `config.yaml`, applies it, and keeps the result in the owner's [storage](https://docs.derivative.ca/OP_Class). It also exposes the state functions as extension methods and, unless you turn them off, an opt-in **VS Code** page that prepares editor completion (see [VS Code Setup controls](#vs-code-setup-controls)).
-
-
 
 Use it as the extension class of a COMP, or subclass it:
 
@@ -362,7 +360,7 @@ Callback for the `Vscoderefresh` pulse. Runs `SetupVSCode()` only when `vscode_c
 SetupVSCode(self, *, dry_run: bool = False) -> SetupReport | None
 ```
 
-Run the VS Code setup now, **whatever the toggle says**. Use it from a script or the Textport when you want an explicit run or a preview, and the toggle for the standing behavior.
+Run the VS Code setup now, **whatever the toggle says**. Use it from a script or the [Textport](https://docs.derivative.ca/Textport) when you want an explicit run or a preview, and the toggle for the standing behavior.
 
 It calls [`td_tools.devtools.setup_vscode`](API-Devtools#setup_vscode) with:
 

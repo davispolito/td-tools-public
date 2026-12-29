@@ -194,8 +194,21 @@ def record_signature(record: Mapping[str, Any]) -> tuple[str, ...]:
 
 
 def records_differ(current: Mapping[str, Any], saved: Mapping[str, Any]) -> bool:
-    """True when two records of the same key hold different authored state."""
-    return record_signature(current) != record_signature(saved)
+    """True when two records of the same key hold different authored state.
+
+    A saved float also matches the value TD gives back after a project reload.
+    TD writes custom parameter values to the ``.toe`` with six significant
+    digits, so ``1/3`` returns as ``0.333333`` without anyone editing it. TD may
+    read a fraction back one representable step off; whole numbers are exact.
+    """
+    now, was = record_signature(current), record_signature(saved)
+    if now == was:
+        return False
+    if now[:-1] != was[:-1] or type(current["constant"]) is not float:
+        return True
+    reloaded = float(f"{saved['constant']:.6g}")
+    step = 0.0 if reloaded.is_integer() else math.ulp(reloaded)
+    return abs(current["constant"] - reloaded) > step
 
 
 def record_differences(

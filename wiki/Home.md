@@ -8,9 +8,9 @@ then build a small extension and add the modules you need.
 1. [Install td-tools](Installation).
 2. [Set up VS Code completion](VS-Code-Setup).
 3. [Write an extension with BaseEXT](API-BaseEXT).
-4. [Run the examples](Examples).
+4. [Run the examples](Examples), or [download them as a ready-made project](https://github.com/davispolito/td-tools-public/releases/download/v0.8.2/td-tools-snippets.zip).
 
-This wiki documents td-tools v0.8.1.
+This wiki documents td-tools v0.8.2.
 
 ## API reference
 
@@ -39,6 +39,7 @@ Choose a walkthrough for a copyable prompt, the corresponding skill and the expe
 - [CHOP events](Skill-nonode)
 - [Sequence generator](Skill-sequence)
 - [Environment configuration](Skill-config)
+- [Compare the cost of two variants](Skill-benchmarking)
 
 ## Guides
 

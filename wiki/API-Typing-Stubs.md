@@ -6,7 +6,7 @@ your [extension's](https://docs.derivative.ca/Extensions) methods and the
 TouchDesigner's own editor types ([TDI](https://docs.derivative.ca/TDI_Library));
 it does not replace them.
 
-Source: [`src/td_tools/stubs.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.1/src/td_tools/stubs.py)
+Source: [`src/td_tools/stubs.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.2/src/td_tools/stubs.py)
 
 ```python
 from td_tools import stubify_source, place_typing          # exported from the package
@@ -476,7 +476,7 @@ Traced as `stubs.extension_source`.
 project_folder() -> str | None
 ```
 
-Returns TD's `project.folder` as a string. Outside TD it reads the mock's
+Returns TD's [`project.folder`](https://docs.derivative.ca/Project_Class) as a string. Outside TD it reads the mock's
 `project.folder`, which is unset by default, so it returns `None`. Traced as
 `stubs.project_folder`.
 
@@ -622,4 +622,3 @@ completion there, add explicit class annotations; see
 [`annotate_class_source`](#annotate_class_source) compute the text, and
 `setup_vscode` lists it in its report. td-tools never edits your extension
 source for you.
-This was observed with Pylance 2026.4.1 on macOS. Windows has not been tested.

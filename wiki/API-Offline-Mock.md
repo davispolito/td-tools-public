@@ -4,9 +4,9 @@
 [Python API](https://docs.derivative.ca/Python). It lets td-tools import and run
 its unit tests in plain Python, without TD. It is **not** a TouchDesigner
 emulator. It covers what td-tools and its
-tests need, and models a few TD behaviors that were measured live.
+tests need, and models a few TD behaviors.
 
-Source: [`src/td_tools/td_mock.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.1/src/td_tools/td_mock.py)
+Source: [`src/td_tools/td_mock.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.2/src/td_tools/td_mock.py)
 
 ```python
 from td_tools.td_mock import COMP, Par, ParMode, saved_storage
@@ -50,18 +50,18 @@ see the real ones. Importing `td_tools` never requires TD.
 
 ## What the mock does not do
 
-- No cooking, no frame loop. `run()` does nothing, so delayed calls (such as
+- No cooking, no frame loop. [`run()`](https://docs.derivative.ca/Td_Module) does nothing, so delayed calls (such as
   BaseEXT's deferred `OnExtensionsReady`) never run. Use `defer_ready=False`
   in tests.
 - No expression evaluation. `Par.eval()` returns the stored value in every
   mode, except bind (reads the master) and OP references (resolves the path).
 - No real operator types. `COMP.create()` picks a class by matching the type
   name (see [COMP](#comp)). A CHOP type name gives a plain `OP`, not `CHOP`.
-- No callbacks fire. Execute DATs are just objects with parameters. Tests call
+- No callbacks fire. [Execute DATs](https://docs.derivative.ca/Execute_DAT) are just objects with parameters. Tests call
   `Handle*` methods or `exec` the generated text themselves.
-- `fetch()` ignores `search` and never looks at parents.
+- [`fetch()`](https://docs.derivative.ca/Storage) ignores `search` and never looks at parents.
 - `parent()` (the module function) always returns the root.
-- Setting `par.clone` does not update `COMP.clones`. Tests set both by hand.
+- Setting `par.clone` does not update [`COMP.clones`](https://docs.derivative.ca/COMP_Class). Tests set both by hand.
 - `tdu` has only `match`. `ui`, `project` and `iop` are empty namespaces.
 
 ## ParMode and tdError
@@ -96,9 +96,9 @@ Par(
 )
 ```
 
-`label` defaults to `name`. `default` defaults to `val`. A `Par` built
+`label` defaults to `name`. `default` defaults to `val`. A [`Par`](https://docs.derivative.ca/Par_Class) built
 directly is a built-in parameter (`isCustom=False`). Parameters created
-through a `Page` are custom.
+through a [`Page`](https://docs.derivative.ca/Page_Class) are custom.
 
 Modeled TD behavior when you assign `val`:
 
@@ -114,7 +114,7 @@ Other members:
 | Member | Meaning |
 |---|---|
 | `eval()` | Master's `eval()` in bind mode; resolved `OP` (or `None`) for OP-reference styles; otherwise `val`. |
-| `parGroup` | Property. The `ParGroup` holding this parameter (created on demand). |
+| `parGroup` | Property. The [`ParGroup`](https://docs.derivative.ca/ParGroup_Class) holding this parameter (created on demand). |
 | `isOP` | Property. `True` when `style` is in `OP_REFERENCE_STYLES`. |
 
 ## ParGroup
@@ -150,7 +150,7 @@ Append methods (each takes `name` and optional `label`):
 | `appendXY`, `appendXYZ`, `appendXYZW`, `appendUV`, `appendUVW`, `appendRGB`, `appendRGBA` | `ParGroup` | `XY`, `XYZ`, ... |
 | `appendOP`, `appendCOMP`, `appendCHOP`, `appendTOP`, `appendSOP`, `appendDAT`, `appendMAT`, `appendPOP`, `appendPanelCOMP` | `Par` | same as the type |
 | `appendOBJ` | `Par` | `Object` |
-| `appendSequence(name, label=None)` | header `ParGroup` | `Sequence`; starts a sequence |
+| `appendSequence(name, label=None)` | header `ParGroup` | [`Sequence`](https://docs.derivative.ca/Sequence_Class); starts a sequence |
 
 Differences from TD:
 
@@ -269,8 +269,8 @@ saved_storage(owner: Any) -> dict[str, Any]
 ```
 
 Returns the [storage](https://docs.derivative.ca/OP_Class) `owner` would have
-after TD saves and reloads it. Mock only; not a TD API. It models behavior
-measured on TD 2025.33230:
+after TD saves and reloads it. Mock only; not a TD API. It models these
+rules:
 
 - Keys that have a startup value come back with that startup value. They are
   not part of the blob below.
@@ -289,7 +289,7 @@ This is why td-tools always pairs `store(key, extension)` with
 | Name | Value |
 |---|---|
 | `CUSTOM_ONLY_ATTRIBUTES` | `frozenset({"clampMin", "clampMax"})` |
-| `OP_REFERENCE_STYLES` | `frozenset({"OP", "COMP", "CHOP", "TOP", "SOP", "DAT", "MAT", "POP", "Object", "PanelCOMP"})` (styles TD 2025.33230 reports) |
+| `OP_REFERENCE_STYLES` | `frozenset({"OP", "COMP", "CHOP", "TOP", "SOP", "DAT", "MAT", "POP", "Object", "PanelCOMP"})` (style names TD reports) |
 
 ## Example
 

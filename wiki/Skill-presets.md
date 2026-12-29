@@ -1,22 +1,22 @@
 # Walkthrough: two saved looks (`td-tools-presets`)
 
-Build a Base COMP, save two looks, and recall each with its original controls.
+Build a [Base COMP](https://docs.derivative.ca/Base_COMP), save two looks, and recall each with its original controls.
 
-- Skill: [`skills/td-tools-presets/SKILL.md`](https://github.com/davispolito/td-tools-public/blob/v0.8.1/skills/td-tools-presets/SKILL.md)
-- Example build script: [`examples/build_0062_visual_presets.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.1/examples/build_0062_visual_presets.py) (public repository [`davispolito/td-tools-public`](https://github.com/davispolito/td-tools-public), tag `v0.8.1`)
+- Skill: [`skills/td-tools-presets/SKILL.md`](https://github.com/davispolito/td-tools-public/blob/v0.8.2/skills/td-tools-presets/SKILL.md)
+- Example build script: [`examples/build_visual_presets.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.2/examples/build_visual_presets.py) (public repository [`davispolito/td-tools-public`](https://github.com/davispolito/td-tools-public), tag `v0.8.2`)
 - Previous: [Skill-callbacks](Skill-callbacks) · Next: [Skill-nonode](Skill-nonode)
 
-**About the prompt.** The prompt is a reproducible starting point, not a recorded session. Agent wording varies. The observable behavior under *Expected behavior* should not.
+Agents word and order their work differently each time. Judge the result by *Expected behavior*.
 
 ## Install and invoke
 
 ```sh
-git clone --depth 1 --branch v0.8.1 https://github.com/davispolito/td-tools-public.git
+git clone --depth 1 --branch v0.8.2 https://github.com/davispolito/td-tools-public.git
 mkdir -p .claude/skills
 cp -Rn td-tools-public/skills/td-tools-presets .claude/skills/
 ```
 
-Use `.agents/skills/` for Codex, Cursor and Gemini CLI. `-n` keeps existing files. Invoke with `/td-tools-presets` (Claude Code) or "Use the td-tools-presets skill". Required tool: a way to run Python in your open TouchDesigner. Versions: td-tools v0.8.1, Python 3.11 or newer, TouchDesigner 2025.33550 on macOS. PyYAML (`td-tools[config]`) is optional. See [Installation](Installation).
+Use `.agents/skills/` for Codex, Cursor and Gemini CLI. `-n` keeps existing files. Invoke with `/td-tools-presets` (Claude Code) or "Use the td-tools-presets skill". Required tool: a way to run Python in your open TouchDesigner. Versions: td-tools v0.8.2, Python 3.11 or newer, TouchDesigner 2025.33550 on macOS. PyYAML (`td-tools[config]`) is optional. See [Installation](Installation).
 
 ## Copyable prompt
 
@@ -60,7 +60,7 @@ c.par.Brightness = 0.5      # wait a few frames
 print(e().SavePresetAs('Cool'))
 ```
 
-For the reference build: `exec(open('PATH/TO/examples/build_0062_visual_presets.py').read())`, then `ref = Build(net, 'VisualPresetsRef')`.
+For the reference build: `exec(open('PATH/TO/examples/build_visual_presets.py').read())`, then `ref = Build(net, 'VisualPresetsRef')`.
 
 ## Expected behavior
 
@@ -96,11 +96,12 @@ print(sorted(os.listdir(folder)))            # review first
 net.op('VisualPresets').destroy()
 ```
 
-If the folder did not exist before the walkthrough, remove the preset files you listed and then the empty folder with `os.remove` and `os.rmdir`. If it did, leave the files you did not create. If `config.state.yaml` did not exist before, you may delete it; otherwise leave it, since other components can keep identities there. Delete any scratch Text DAT. Do not save unless you want to keep the result.
+If the folder did not exist before the walkthrough, remove the preset files you listed and then the empty folder with `os.remove` and `os.rmdir`. If it did, leave the files you did not create. If `config.state.yaml` did not exist before, you may delete it; otherwise leave it, since other components can keep identities there. Delete any scratch [Text DAT](https://docs.derivative.ca/Text_DAT). Do not save unless you want to keep the result.
 
 ## Portable example
 
-`examples/build_0062_visual_presets.py` builds the corresponding example, and `ExportTox(comp, path)` saves it as `VisualPresets.tox` without overwriting an existing file. Presets are files outside the `.tox`: they stay in `presets/visual-looks` next to the project that saved them.
+The finished component is in the [example download](https://github.com/davispolito/td-tools-public/releases/download/v0.8.2/td-tools-snippets.zip).
+`examples/build_visual_presets.py` builds the corresponding example, and `ExportTox(comp, path)` saves it as `VisualPresets.tox` without overwriting an existing file. Presets are files outside the `.tox`: they stay in `presets/visual-looks` next to the project that saved them.
 
 ## If a tool is missing
 

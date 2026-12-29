@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 from td_tools.base import BaseEXT
 from td_tools.parhelper import ParTemplate
@@ -442,6 +443,35 @@ class BaseEXTTests(unittest.TestCase):
                 ext.HandleCustomParsChanged()
 
                 self.assertEqual([d.totalCooks for d in dats], [2, 2, 2])
+
+    def test_exec_dats_are_not_cooked_while_the_extension_initializes(self):
+        # Cooking them inside __init__ leaves TD with a cook dependency loop
+        # that drops every later callback.
+        for mode in ("sibling", "package"):
+            with self.subTest(mode=mode):
+                parent_net = COMP("parent_net")
+                comp = COMP("example")
+                comp._parent = parent_net
+                parent_net.children["example"] = comp
+                comp.extensionsReady = False
+                page = comp.appendCustomPage("Controls")
+                ParTemplate("Threshold", par_type="Float", default=0.5).createPar(page)
+                scheduled = []
+                with patch("td_tools.base.run", side_effect=lambda *a, **k: scheduled.append((a, k))):
+                    ext = ExampleEXT(comp, callback_dat_mode=mode)
+                helper = parent_net.op("example_tdtools_callbacks") if mode == "sibling" else comp.op("tdtools_callbacks")
+                dats = [helper.op(n) for n in ("extParExec", "extParGroupExec", "extSeqParExec")]
+                self.assertEqual([d.totalCooks for d in dats], [0, 0, 0])
+                primes = [(a[1:], k) for a, k in scheduled if a[0] == "args[0](args[1])"]
+                self.assertEqual([k for _, k in primes], [{"delayFrames": 1}] * 3)
+                dats[2].valid = False  # deleted before the next frame
+                for (fn, dat), _ in primes:
+                    fn(dat)
+                self.assertEqual([d.totalCooks for d in dats], [1, 1, 0])
+
+                comp.extensionsReady = True
+                ext.HandleCustomParsChanged()
+                self.assertEqual([d.totalCooks for d in dats[:2]], [2, 2])
 
     def test_sibling_handle_custom_pars_changed_refreshes_native_selectors(self):
         parent_net = COMP("parent_net")

@@ -678,6 +678,29 @@ class LibraryTests(Case):
         self.assertEqual(snapshot_differences(library.get(ids["kit"]), extra, snapshot["selection"],
                                               children=snapshot["children"]), {(".", "New")})
 
+    def test_value_rounded_by_a_saved_project_is_not_modified(self) -> None:
+        # TD writes custom parameter values to a .toe with six significant digits.
+        for saved, reopened in ((1 / 3, 0.333333), (0.1 + 0.02, 0.12), (1234567.891, 1234570.0),
+                                (-0.0123456789, -0.0123457), (-6.670617894304951, -6.6706199999999995)):
+            with self.subTest(saved=saved):
+                comp, ext = self.drum()
+                comp.par.Gain.val = saved
+                self.assertTrue(ext.SavePresetAs(f"P {saved}")["success"])
+                comp.par.Gain.val = reopened
+                ext.RefreshPresetStatus(check_disk=True)
+                self.assertFalse(comp.par.Presetmodified.eval())
+                comp.par.Gain.val = reopened + abs(reopened) * 1e-5
+                ext.RefreshPresetStatus(check_disk=True)
+                self.assertTrue(comp.par.Presetmodified.eval())
+        row = {"owner": ".", "parameter": "Gain", "style": "Float", "mode": "CONSTANT",
+               "expression": "", "bind": ""}
+        differ = lambda now, was: library_module.records_differ({**row, "constant": now}, {**row, "constant": was})
+        self.assertTrue(differ(1000.001, 1000.0))   # a small edit is still an edit
+        self.assertTrue(differ(1 / 3, 0.333333))    # only the saved side is rounded
+        self.assertTrue(differ(1, 1.0000001))       # types still differ
+        self.assertTrue(library_module.records_differ(
+            {**row, "constant": 0.12, "mode": "EXPRESSION"}, {**row, "constant": 0.1 + 0.02}))
+
     def test_modified_keys_keeps_scalar_type_distinctions(self) -> None:
         comp, ext = self.drum()
         comp.par.Gain.val = 1.0

@@ -5,8 +5,8 @@
 Libraries in the `volumes-presets` format (`format: "volumes-presets"`) are read, and published again with that same format string.
 
 Sources:
-[`src/td_tools/presets/library.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.1/src/td_tools/presets/library.py),
-[`src/td_tools/presets/directory.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.1/src/td_tools/presets/directory.py)
+[`src/td_tools/presets/library.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.2/src/td_tools/presets/library.py),
+[`src/td_tools/presets/directory.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.2/src/td_tools/presets/directory.py)
 
 ```python
 from td_tools import PresetLibrary, PresetError                 # exported by td_tools
@@ -174,7 +174,7 @@ None of the properties are traced.
 
 | Property | Type | Value |
 |---|---|---|
-| `tables` | `dict[str, list[list[str]]]` | Deep copy of the four tables. Safe to render into Table DATs. |
+| `tables` | `dict[str, list[list[str]]]` | Deep copy of the four tables. Safe to render into [Table DATs](https://docs.derivative.ca/Table_DAT). |
 | `generation` | `int` | Generation last loaded or published by this instance. |
 | `format` | `str` | Format string this library reads and republishes. |
 | `digest` | `str \| None` | SHA-256 of what this instance expects on disk. `None` when nothing is on disk. |
@@ -342,7 +342,7 @@ record_signature(record: Mapping[str, Any]) -> tuple[str, ...]    # comparable f
 records_differ(current: Mapping[str, Any], saved: Mapping[str, Any]) -> bool
 ```
 
-`records_differ` compares signatures, so `1`, `1.0` and `True` differ. `record_signature` raises `ValidationError` for a constant that is not a JSON scalar.
+`records_differ` compares signatures, so `1`, `1.0` and `True` differ. A float also matches when `current` is the saved value rounded to six significant digits, because that is how TouchDesigner writes parameter values to a `.toe`. Without this, a preset saved with `1/3` would show as modified after you reopen the project. `record_signature` raises `ValidationError` for a constant that is not a JSON scalar.
 
 ### `scalar_cells`, `read_scalar`
 

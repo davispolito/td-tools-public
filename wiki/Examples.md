@@ -21,31 +21,40 @@ its expected result and asserts it.
 
 ## Portable TouchDesigner examples
 
-Build in a disposable project with Embody available. Remove Embody from a separate delivery copy after building. Reopen the copy and check each component before sharing it. The exported components need td-tools but do not require Embody.
+**[Download the examples](https://github.com/davispolito/td-tools-public/releases/download/v0.8.2/td-tools-snippets.zip)** (zip, v0.8.2). It holds all six components
+and a ready-made project:
 
-Each example is one Base COMP that a builder script creates in the network you
-are viewing. The COMP stores its own extension text in a Text DAT, so it uses
+- To explore, extract the whole archive and open `Snippets.toe`. Keep the
+  `python` folder beside it, because it holds the copy of td-tools the project uses.
+- To use one in your own project, [install td-tools](Installation), then drag a
+  component file from the extracted archive into your network.
+
+You can also build each component from its script, as described below. Neither
+route needs Embody.
+
+Each example is one [Base COMP](https://docs.derivative.ca/Base_COMP) that a builder script creates in the network you
+are viewing. The COMP stores its own extension text in a [Text DAT](https://docs.derivative.ca/Text_DAT), so it uses
 no external DAT file and no tool other than `td_tools`. Install `td_tools` in
 the project's Python environment first (see [Installation](Installation)).
 
 | Example | What you see | Builder |
 |---|---|---|
-| [Parameter controller](#parameter-controller) | Adjust a control and observe the corresponding output change. | `examples/build_0062_parameter_controller.py` |
-| [Callback counter](#callback-counter) | A pulse increments once and a color change updates the display. | `examples/build_0062_counter_color.py` |
-| [Dynamic sequence generator](#dynamic-sequence-generator) | A deferred sequence edit updates the generated operators safely. | `examples/build_0062_dynamic_generator.py` |
-| [Visual presets](#visual-presets) | Save two looks and recall each with its original controls. | `examples/build_0062_visual_presets.py` |
-| [CHOP-driven NoNodeMixin controller](#chop-driven-nonodemixin-controller) | A CHOP change reaches the intended owner once, including after reinit. | `examples/build_0062_nonode_chop.py` |
-| [Environment configuration](#environment-configuration) | Switch modes and exercise opt-in editor setup without losing settings. | `examples/build_0062_environment_config.py` |
+| [Parameter controller](#parameter-controller) | Adjust a control and observe the corresponding output change. | `examples/build_parameter_controller.py` |
+| [Callback counter](#callback-counter) | A pulse increments once and a color change updates the display. | `examples/build_counter_color.py` |
+| [Dynamic sequence generator](#dynamic-sequence-generator) | A deferred sequence edit updates the generated operators safely. | `examples/build_dynamic_generator.py` |
+| [Visual presets](#visual-presets) | Save two looks and recall each with its original controls. | `examples/build_visual_presets.py` |
+| [CHOP-driven NoNodeMixin controller](#chop-driven-nonodemixin-controller) | A CHOP change reaches the intended owner once, including after reinit. | `examples/build_nonode_chop.py` |
+| [Environment configuration](#environment-configuration) | Switch modes and exercise opt-in editor setup without losing settings. | `examples/build_environment_config.py` |
 
 Each builder is a single file whose only import is `td_tools`, which the stored
 extension imports.
 
 ### Build one
 
-In TouchDesigner, open the Textport and run, with the builder's full path:
+In TouchDesigner, open the [Textport](https://docs.derivative.ca/Textport) and run, with the builder's full path:
 
 ```python
-exec(open('PATH/TO/examples/build_0062_parameter_controller.py').read())
+exec(open('PATH/TO/examples/build_parameter_controller.py').read())
 comp = Build(ui.panes.current.owner)      # builds in the network you are viewing
 ```
 
@@ -82,7 +91,7 @@ in the project environment.
 - Try it: pulse **Increment** (Count 1). Set Step to 5 and pulse again (Count 6).
   Turn Enabled off and pulse: Count stays 6. Change Tint: the `swatch` TOP and
   the `state` table follow.
-- Display: the `swatch` Constant TOP shows Tint. The `state` Table DAT lists the
+- Display: the `swatch` [Constant TOP](https://docs.derivative.ca/Constant_TOP) shows Tint. The `state` [Table DAT](https://docs.derivative.ca/Table_DAT) lists the
   last event, Enabled, Step, Count and Tint.
 - Reset: pulse **Reset**. Count 0; Step and Tint keep their values.
 - Cleanup: delete the COMP. It creates nothing outside itself.
@@ -95,7 +104,7 @@ in the project environment.
   `SyncSequenceFromNames`).
 - Layout: a headerless Table DAT `names`, a parameter sequence `Item` (one block
   per name, with `Name` and `Gain`) and a child COMP `generated` that holds one
-  Constant CHOP per name, named `item_<name>`.
+  [Constant CHOP](https://docs.derivative.ca/Constant_CHOP) per name, named `item_<name>`.
 - Start: names `alpha`, `beta`, `gamma`. Three blocks with Gain 1, and three
   CHOPs in a row.
 - Why it is deferred: the extension creates parameters, sequence blocks and
@@ -140,7 +149,7 @@ in the project environment.
 - Dependencies: `td_tools` (`BaseEXT`, `NoNodeMixin`, `ParTemplate`).
 - Layout: a wrapper COMP `ChopNoNodeExample` holds one `controller` COMP. The
   controller owns the extension, a Constant CHOP `signal` (channel `level`) and
-  a `state` table. NoNodeMixin builds its Execute DAT helper in the controller's
+  a `state` table. NoNodeMixin builds its [Execute DAT](https://docs.derivative.ca/Execute_DAT) helper in the controller's
   parent, so the helper sits inside the wrapper and is deleted with it.
 - Start: signal 0, Threshold 0.5, Changes 0, Hits 0.
 - Try it: on the `signal` CHOP set Value 0 to 0.8. Changes and Hits read 1. Set

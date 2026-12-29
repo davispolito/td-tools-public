@@ -1,22 +1,22 @@
 # Walkthrough: counter and color callbacks (`td-tools-callbacks`)
 
-Build a Base COMP where a pulse counts once and a color change updates a display.
+Build a [Base COMP](https://docs.derivative.ca/Base_COMP) where a pulse counts once and a color change updates a display.
 
-- Skill: [`skills/td-tools-callbacks/SKILL.md`](https://github.com/davispolito/td-tools-public/blob/v0.8.1/skills/td-tools-callbacks/SKILL.md)
-- Example build script: [`examples/build_0062_counter_color.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.1/examples/build_0062_counter_color.py) (public repository [`davispolito/td-tools-public`](https://github.com/davispolito/td-tools-public), tag `v0.8.1`)
+- Skill: [`skills/td-tools-callbacks/SKILL.md`](https://github.com/davispolito/td-tools-public/blob/v0.8.2/skills/td-tools-callbacks/SKILL.md)
+- Example build script: [`examples/build_counter_color.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.2/examples/build_counter_color.py) (public repository [`davispolito/td-tools-public`](https://github.com/davispolito/td-tools-public), tag `v0.8.2`)
 - Previous: [Skill-parameters](Skill-parameters) · Next: [Skill-presets](Skill-presets)
 
-**About the prompt.** The prompt is a reproducible starting point, not a recorded session. Agent wording varies. The observable behavior under *Expected behavior* should not.
+Agents word and order their work differently each time. Judge the result by *Expected behavior*.
 
 ## Install and invoke
 
 ```sh
-git clone --depth 1 --branch v0.8.1 https://github.com/davispolito/td-tools-public.git
+git clone --depth 1 --branch v0.8.2 https://github.com/davispolito/td-tools-public.git
 mkdir -p .claude/skills
 cp -Rn td-tools-public/skills/td-tools-callbacks .claude/skills/
 ```
 
-Use `.agents/skills/` for Codex, Cursor and Gemini CLI. `-n` keeps existing files. The agent finds the skill from its `description`; invoke it with `/td-tools-callbacks` (Claude Code) or "Use the td-tools-callbacks skill". Required tool: a way to run Python in your open TouchDesigner. Versions: td-tools v0.8.1, Python 3.11 or newer, TouchDesigner 2025.33550 on macOS. See [Installation](Installation).
+Use `.agents/skills/` for Codex, Cursor and Gemini CLI. `-n` keeps existing files. The agent finds the skill from its `description`; invoke it with `/td-tools-callbacks` (Claude Code) or "Use the td-tools-callbacks skill". Required tool: a way to run Python in your open TouchDesigner. Versions: td-tools v0.8.2, Python 3.11 or newer, TouchDesigner 2025.33550 on macOS. See [Installation](Installation).
 
 ## Copyable prompt
 
@@ -46,10 +46,10 @@ A project with td-tools importable, a network pane open on an empty network, no 
 
 1. `net = ui.panes.current.owner`
 2. Wire the extension with `wire_extension(net, 'CallbackCounter', 'CallbackCounterExt', SOURCE)`. `SOURCE` is the extension from the skill.
-3. Create `swatch` (Constant TOP) and `state` (Table DAT) inside it, then `comp.par.reinitextensions.pulse()`.
+3. Create `swatch` ([Constant TOP](https://docs.derivative.ca/Constant_TOP)) and `state` ([Table DAT](https://docs.derivative.ca/Table_DAT)) inside it, then `comp.par.reinitextensions.pulse()`.
 4. Wait about six frames.
 
-For the reference build: `exec(open('PATH/TO/examples/build_0062_counter_color.py').read())`, then `ref = Build(net, 'CallbackCounterRef')`.
+For the reference build: `exec(open('PATH/TO/examples/build_counter_color.py').read())`, then `ref = Build(net, 'CallbackCounterRef')`.
 
 ## Expected behavior
 
@@ -85,11 +85,12 @@ Do each step on its own line and wait: the pulse reads `Step` and `Enabled` when
 net.op('CallbackCounter').destroy()
 ```
 
-The callback operators are inside the COMP, so nothing else remains. Delete any scratch Text DAT. Do not save unless you want to keep the result.
+The callback operators are inside the COMP, so nothing else remains. Delete any scratch [Text DAT](https://docs.derivative.ca/Text_DAT). Do not save unless you want to keep the result.
 
 ## Portable example
 
-`examples/build_0062_counter_color.py` builds the corresponding example, and `ExportTox(comp, path)` saves it as `CallbackCounter.tox` without overwriting an existing file.
+The finished component is in the [example download](https://github.com/davispolito/td-tools-public/releases/download/v0.8.2/td-tools-snippets.zip).
+`examples/build_counter_color.py` builds the corresponding example, and `ExportTox(comp, path)` saves it as `CallbackCounter.tox` without overwriting an existing file.
 
 ## If a tool is missing
 

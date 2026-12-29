@@ -10,7 +10,7 @@ the wrapper keeps that helper inside the saved .tox and one delete removes it.
 Use, in TouchDesigner (td_tools must be importable). In the Textport, replace
 the placeholder path with this file's path:
 
-    exec(open('PATH/TO/build_0062_nonode_chop.py').read())
+    exec(open('PATH/TO/build_nonode_chop.py').read())
     comp = Build(ui.panes.current.owner)      # builds in the network you are viewing
 
 Build() never saves the project and never writes a file. ExportTox(comp, path)

@@ -5,15 +5,11 @@ Constructors are documented with their class. Properties and public methods
 are listed below. Callback naming conventions, generated parameter properties,
 constants and protocol aliases are described on their module pages.
 
-This checks name coverage, not the accuracy of every explanation. The API
-reference distinguishes supported calls from advanced or maintainer helpers.
-Private definitions, imported names, package re-exports and upstream ExtUtils
-reference code are excluded from this definition inventory. The offline mock
-is included as test support and does not implement the TD runtime.
+Helpers for maintainers are marked as such on their module pages. Private
+definitions, imported names and package re-exports are left out. The offline
+mock is test support and does not implement the TD runtime.
 
 **313 unique public definitions and methods.**
-
-Regenerate with `python3 scripts/check_public_docs.py --write` in the repo.
 
 | Module | Symbol | Reference |
 |---|---|---|

@@ -1,22 +1,22 @@
 # Walkthrough: switch modes without losing state (`td-tools-config`)
 
-Build a Base COMP that loads `config.yaml` for dev and release, and remembers one value per mode.
+Build a [Base COMP](https://docs.derivative.ca/Base_COMP) that loads `config.yaml` for dev and release, and remembers one value per mode.
 
-- Skill: [`skills/td-tools-config/SKILL.md`](https://github.com/davispolito/td-tools-public/blob/v0.8.1/skills/td-tools-config/SKILL.md)
-- Example build script: [`examples/build_0062_environment_config.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.1/examples/build_0062_environment_config.py) (public repository [`davispolito/td-tools-public`](https://github.com/davispolito/td-tools-public), tag `v0.8.1`)
-- Previous: [Skill-sequence](Skill-sequence)
+- Skill: [`skills/td-tools-config/SKILL.md`](https://github.com/davispolito/td-tools-public/blob/v0.8.2/skills/td-tools-config/SKILL.md)
+- Example build script: [`examples/build_environment_config.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.2/examples/build_environment_config.py) (public repository [`davispolito/td-tools-public`](https://github.com/davispolito/td-tools-public), tag `v0.8.2`)
+- Previous: [Skill-sequence](Skill-sequence) · Next: [Skill-benchmarking](Skill-benchmarking)
 
-**About the prompt.** The prompt is a reproducible starting point, not a recorded session. Agent wording varies. The observable behavior under *Expected behavior* should not.
+Agents word and order their work differently each time. Judge the result by *Expected behavior*.
 
 ## Install and invoke
 
 ```sh
-git clone --depth 1 --branch v0.8.1 https://github.com/davispolito/td-tools-public.git
+git clone --depth 1 --branch v0.8.2 https://github.com/davispolito/td-tools-public.git
 mkdir -p .claude/skills
 cp -Rn td-tools-public/skills/td-tools-config .claude/skills/
 ```
 
-Use `.agents/skills/` for Codex, Cursor and Gemini CLI. `-n` keeps existing files. Invoke with `/td-tools-config` (Claude Code) or "Use the td-tools-config skill". Required tool: a way to run Python in your open TouchDesigner. Versions: td-tools v0.8.1 with the `config` extra (PyYAML), Python 3.11 or newer, TouchDesigner 2025.33550 on macOS. See [Installation](Installation).
+Use `.agents/skills/` for Codex, Cursor and Gemini CLI. `-n` keeps existing files. Invoke with `/td-tools-config` (Claude Code) or "Use the td-tools-config skill". Required tool: a way to run Python in your open TouchDesigner. Versions: td-tools v0.8.2 with the `config` extra (PyYAML), Python 3.11 or newer, TouchDesigner 2025.33550 on macOS. See [Installation](Installation).
 
 The walkthrough uses project-level configuration in a fresh project. The ready-made builder isolates its sample files so you can try it in an existing project.
 
@@ -49,14 +49,16 @@ A saved project with td-tools and PyYAML importable, no `config.yaml` or `config
 
 ## Build steps
 
-1. `net = ui.panes.current.owner`. Check `import yaml` and `project.folder`.
+1. `net = ui.panes.current.owner`. Check `import yaml` and [`project.folder`](https://docs.derivative.ca/Project_Class).
 2. If `config.yaml` is absent in `project.folder`, write the YAML from the skill. If it exists, stop and ask.
 3. `comp = wire_extension(net, 'EnvironmentConfig', 'EnvironmentConfigExt', SOURCE)`. `SOURCE` is the extension from the skill.
 4. `comp.create(tableDAT, 'state')`, then `comp.par.reinitextensions.pulse()`. Wait about six frames.
 
-For the reference build: `exec(open('PATH/TO/examples/build_0062_environment_config.py').read())`, then `ref = Build(net, 'EnvironmentConfigRef')`.
+For the reference build: `exec(open('PATH/TO/examples/build_environment_config.py').read())`, then `ref = Build(net, 'EnvironmentConfigRef')`.
 
 ## Expected behavior
+
+`ext` stands for `comp.ext.EnvironmentConfigExt`.
 
 - `ext.Config` is non-empty, with `RESX` and `SHOWNAME` under `vars`.
 - `MODE` unset: `ext.Mode` is `'${MODE}'`, `ext.CurrentMode()` is `'default'`, RESX 1280.
@@ -87,7 +89,7 @@ print(c.par.Vscodesetup.eval())                                  # 0
 e().SetupVSCode(dry_run=True); print(c.par.Vscodestatus.eval())   # what it would do; nothing is written
 ```
 
-Launching TouchDesigner with `MODE` already set is the normal use. Setting `os.environ` from the Textport, as above, switches modes without a restart.
+Launching TouchDesigner with `MODE` already set is the normal use. Setting `os.environ` from the [Textport](https://docs.derivative.ca/Textport), as above, switches modes without a restart.
 
 ## Cleanup
 
@@ -96,16 +98,17 @@ if old is None:
     os.environ.pop('MODE', None)
 else:
     os.environ['MODE'] = old
-root.unstore('RESX', 'SHOWNAME')
+op('/').unstore('RESX', 'SHOWNAME')
 net.op('EnvironmentConfig').destroy()
 # Delete config.yaml and config.state.yaml from project.folder only if this walkthrough created them.
 ```
 
-Delete any scratch Text DAT. Do not save unless you want to keep the result; saving would keep the stored root values.
+Delete any scratch [Text DAT](https://docs.derivative.ca/Text_DAT). Do not save unless you want to keep the result; saving would keep the stored root values.
 
 ## Portable example
 
-`examples/build_0062_environment_config.py` builds the corresponding example, and `ExportTox(comp, path)` saves it as `EnvironmentConfigExample.tox` without overwriting an existing file. The example uses `environment-example.yaml`. See [Examples](Examples#environment-configuration) for the sample file controls.
+The finished component is in the [example download](https://github.com/davispolito/td-tools-public/releases/download/v0.8.2/td-tools-snippets.zip).
+`examples/build_environment_config.py` builds the corresponding example, and `ExportTox(comp, path)` saves it as `EnvironmentConfigExample.tox` without overwriting an existing file. The example uses `environment-example.yaml`. See [Examples](Examples#environment-configuration) for the sample file controls.
 
 ## If a tool is missing
 

@@ -11,24 +11,24 @@ optional `config` extra adds PyYAML for the YAML config loader.
   by name; a package with that name on PyPI, if one exists, is not this
   project. Install from GitHub, or from a local checkout.
 
-## Install a tagged release (v0.8.1)
+## Install a tagged release (v0.8.2)
 
 Pin the tag. Use HTTPS.
 
 ```sh
-python -m pip install "td-tools @ git+https://github.com/davispolito/td-tools-public.git@v0.8.1"
+python -m pip install "td-tools @ git+https://github.com/davispolito/td-tools-public.git@v0.8.2"
 ```
 
 With the YAML config extra:
 
 ```sh
-python -m pip install "td-tools[config] @ git+https://github.com/davispolito/td-tools-public.git@v0.8.1"
+python -m pip install "td-tools[config] @ git+https://github.com/davispolito/td-tools-public.git@v0.8.2"
 ```
 
 In a `requirements.txt`:
 
 ```text
-td-tools[config] @ git+https://github.com/davispolito/td-tools-public.git@v0.8.1
+td-tools[config] @ git+https://github.com/davispolito/td-tools-public.git@v0.8.2
 ```
 
 Notes:
@@ -48,7 +48,7 @@ A common layout:
 ```text
 MyShow/
   MyShow.toe
-  requirements.txt                 td-tools[config] @ git+https://github.com/davispolito/td-tools-public.git@v0.8.1
+  requirements.txt                 td-tools[config] @ git+https://github.com/davispolito/td-tools-public.git@v0.8.2
   TDPyEnvManagerContext.yaml       written by tdPyEnvManager
   .venv/                           side environment created by tdPyEnvManager
 ```
@@ -67,7 +67,7 @@ Use an editable checkout to work on a local copy of the release.
 ```sh
 git clone https://github.com/davispolito/td-tools-public.git td-tools
 cd td-tools
-git checkout v0.8.1
+git checkout v0.8.2
 python -m pip install -e ".[config]"
 ```
 

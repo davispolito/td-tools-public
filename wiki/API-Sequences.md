@@ -10,7 +10,7 @@ from td_tools import MonitorSequence, SyncSequenceFromNames, copy_par_metadata
 from td_tools.sequence import ChangeReport   # type alias, not exported from td_tools
 ```
 
-Source: [`src/td_tools/sequence.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.1/src/td_tools/sequence.py)
+Source: [`src/td_tools/sequence.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.2/src/td_tools/sequence.py)
 
 To create a sequence, see [SeqTemplate](API-Parameters#seqtemplate). For safe
 timing of structural changes, see

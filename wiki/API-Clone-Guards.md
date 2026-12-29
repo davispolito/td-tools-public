@@ -16,7 +16,7 @@ from td_tools import CloneGuardError, clone_guard_reason, find_clones, is_armed_
 from td_tools.clone_guard import report_clone_guard_error   # not exported from td_tools
 ```
 
-Source: [`src/td_tools/clone_guard.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.1/src/td_tools/clone_guard.py)
+Source: [`src/td_tools/clone_guard.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.2/src/td_tools/clone_guard.py)
 
 Runtime labels (**Offline**, **TD, extension**) mean the same as on
 [API-BaseEXT](API-BaseEXT#how-to-read-the-examples). Offline examples use
@@ -59,7 +59,7 @@ Returns the clones of `master`, using TouchDesigner's `COMP.clones` list.
 - **Raises:** nothing of its own.
 - **Runtime:** Offline and TD.
 
-On TD 2025.33070, `COMP.clones` lists only armed clones.
+TouchDesigner's `COMP.clones` lists only armed clones.
 A clone disappears from it when you turn off `enablecloning`. So in live TD,
 `armed_only` makes no difference, and this function cannot find disarmed clones.
 
@@ -138,7 +138,7 @@ report_clone_guard_error(owner, message, *, warning=False) -> None
 `SyncSequenceFromNames` use it. It is a plain function you can import from
 `td_tools.clone_guard`, but its output format may change.
 
-- Calls `debug("[td_tools.clone_guard] <message>")`.
+- Calls [`debug("[td_tools.clone_guard] <message>")`](https://docs.derivative.ca/Td_Module).
 - Then calls `owner.addScriptWarning(message)` when `warning=True`, or
   `owner.addScriptError(message)` otherwise.
 - If the method is missing, nothing else happens. It does not fall back from
@@ -146,7 +146,7 @@ report_clone_guard_error(owner, message, *, warning=False) -> None
 - It swallows every exception from `debug` and from the report call.
 - **Returns:** `None`. **Runtime:** Offline and TD. Offline, `debug` prints.
 
-In TD 2025.33230, `scriptErrors()` returns these script
+`scriptErrors()` returns these script
 warnings with a `Warning:` prefix. `warnings()` does not include them.
 
 ## Offline example

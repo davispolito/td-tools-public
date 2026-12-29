@@ -23,7 +23,7 @@ Use, in TouchDesigner (td_tools must be importable, and a td_tools release with
 the ConfigLoaderEXT VS Code controls). In the Textport, replace the placeholder
 path with this file's path:
 
-    exec(open('examples/build_0062_environment_config.py').read())
+    exec(open('examples/build_environment_config.py').read())
     comp = Build(ui.panes.current.owner)      # builds in the network you are viewing
 
 Build() never saves your project and writes no file. It refuses to replace an

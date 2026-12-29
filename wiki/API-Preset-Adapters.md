@@ -4,7 +4,7 @@ An **adapter** turns part of an owner's state into [records](API-PresetLibrary#r
 
 [PresetMixin](API-PresetMixin) uses `ParameterAdapter` for the owner's custom parameters. You add more adapters through `presetAdapters()`.
 
-Source: [`src/td_tools/presets/protocol.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.1/src/td_tools/presets/protocol.py)
+Source: [`src/td_tools/presets/protocol.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.2/src/td_tools/presets/protocol.py)
 
 ```python
 from td_tools import ParameterAdapter                    # exported by td_tools

@@ -23,13 +23,13 @@ For the latest tagged release, add this line to your project's declared
 requirements and let `tdPyEnvManager` sync its environment:
 
 ```text
-td-tools @ git+https://github.com/davispolito/td-tools-public.git@v0.8.1
+td-tools @ git+https://github.com/davispolito/td-tools-public.git@v0.8.2
 ```
 
 For YAML config support:
 
 ```text
-td-tools[config] @ git+https://github.com/davispolito/td-tools-public.git@v0.8.1
+td-tools[config] @ git+https://github.com/davispolito/td-tools-public.git@v0.8.2
 ```
 
 For upgrades from CustomParHelper, see the [migration guide](docs/custom-par-helper-contract.md).
@@ -80,7 +80,7 @@ workspace merge limits, and platform verification.
   decorators, hooks, return values, and side effects.
 - [Extension lifecycle](wiki/Guide-Extension-Lifecycle.md): initialization,
   reinitialization, and safe structural edits.
-- [Examples](wiki/Examples.md): offline examples.
+- [Examples](wiki/Examples.md): downloadable components, builders and offline examples.
 - [CustomParHelper migration](docs/custom-par-helper-contract.md): breaking change
   and the native BaseEXT replacement.
 

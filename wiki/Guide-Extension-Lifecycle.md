@@ -4,7 +4,7 @@ This guide explains when [BaseEXT](API-BaseEXT) does its work. It also covers
 how to time parameter and sequence changes safely in TouchDesigner.
 
 Read [API-BaseEXT](API-BaseEXT) for exact signatures. This page describes
-order and rules. Source: [`src/td_tools/base.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.1/src/td_tools/base.py).
+order and rules. Source: [`src/td_tools/base.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.2/src/td_tools/base.py).
 
 ## Contents
 
@@ -174,7 +174,7 @@ ownerComp.store('td_tools_base_ext', self)
 ownerComp.storeStartupValue('td_tools_base_ext', None)
 ```
 
-TD saves COMP [storage](https://docs.derivative.ca/OP_Class) (`store`, `fetch`
+TD saves COMP [storage](https://docs.derivative.ca/OP_Class) ([`store`](https://docs.derivative.ca/Storage), `fetch`
 and `storeStartupValue`) with the project. It cannot restore an extension
 instance, because the class lives in a DAT module. When one value cannot be
 restored, TD drops every storage key that has no startup value. The `None`

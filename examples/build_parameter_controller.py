@@ -9,7 +9,7 @@ parameter change updates the ``level`` channel of ``output``.
 Use, in TouchDesigner (td_tools must be importable; see the Installation
 page). In the Textport, replace the placeholder path with this file's path:
 
-    exec(open('PATH/TO/build_0062_parameter_controller.py').read())
+    exec(open('PATH/TO/build_parameter_controller.py').read())
     comp = Build(ui.panes.current.owner)
 
 Build() creates the COMP next to the other children of the COMP you pass (here,

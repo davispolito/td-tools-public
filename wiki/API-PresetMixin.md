@@ -4,7 +4,7 @@
 
 There is no project-wide preset controller, no discovery, and no target parameter. Each COMP that wants presets opts in through its extension class.
 
-Source: [`src/td_tools/presets/mixin.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.1/src/td_tools/presets/mixin.py)
+Source: [`src/td_tools/presets/mixin.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.2/src/td_tools/presets/mixin.py)
 
 ```python
 from td_tools import PresetMixin, BaseEXT          # both exported by td_tools

@@ -1,24 +1,24 @@
 # Walkthrough: items that generate operators (`td-tools-sequence`)
 
-Build a COMP whose `Item` sequence and generated Constant TOPs follow a list of names.
+Build a COMP whose `Item` sequence and generated [Constant TOPs](https://docs.derivative.ca/Constant_TOP) follow a list of names.
 
-- Skill: [`skills/td-tools-sequence/SKILL.md`](https://github.com/davispolito/td-tools-public/blob/v0.8.1/skills/td-tools-sequence/SKILL.md)
-- Example build script: [`examples/build_0062_dynamic_generator.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.1/examples/build_0062_dynamic_generator.py) (public repository [`davispolito/td-tools-public`](https://github.com/davispolito/td-tools-public), tag `v0.8.1`)
+- Skill: [`skills/td-tools-sequence/SKILL.md`](https://github.com/davispolito/td-tools-public/blob/v0.8.2/skills/td-tools-sequence/SKILL.md)
+- Example build script: [`examples/build_dynamic_generator.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.2/examples/build_dynamic_generator.py) (public repository [`davispolito/td-tools-public`](https://github.com/davispolito/td-tools-public), tag `v0.8.2`)
 - Previous: [Skill-nonode](Skill-nonode) · Next: [Skill-config](Skill-config)
 
-**About the prompt.** The prompt is a reproducible starting point, not a recorded session. Agent wording varies. The observable behavior under *Expected behavior* should not.
+Agents word and order their work differently each time. Judge the result by *Expected behavior*.
 
 ## Install and invoke
 
 ```sh
-git clone --depth 1 --branch v0.8.1 https://github.com/davispolito/td-tools-public.git
+git clone --depth 1 --branch v0.8.2 https://github.com/davispolito/td-tools-public.git
 mkdir -p .claude/skills
 cp -Rn td-tools-public/skills/td-tools-sequence .claude/skills/
 ```
 
-Use `.agents/skills/` for Codex, Cursor and Gemini CLI. `-n` keeps existing files. Invoke with `/td-tools-sequence` (Claude Code) or "Use the td-tools-sequence skill". Required tool: a way to run Python in your open TouchDesigner. Versions: td-tools v0.8.1, Python 3.11 or newer, TouchDesigner 2025.33550 on macOS. See [Installation](Installation).
+Use `.agents/skills/` for Codex, Cursor and Gemini CLI. `-n` keeps existing files. Invoke with `/td-tools-sequence` (Claude Code) or "Use the td-tools-sequence skill". Required tool: a way to run Python in your open TouchDesigner. Versions: td-tools v0.8.2, Python 3.11 or newer, TouchDesigner 2025.33550 on macOS. See [Installation](Installation).
 
-The prompt below is a variation. The ready-made builder uses a names table, a Sync pulse and Constant CHOPs. This walkthrough uses a string, an Apply pulse and Constant TOPs.
+The prompt below is a variation. The ready-made builder uses a names table, a Sync pulse and [Constant CHOPs](https://docs.derivative.ca/Constant_CHOP). This walkthrough uses a string, an Apply pulse and Constant TOPs.
 
 ## Copyable prompt
 
@@ -26,7 +26,7 @@ The prompt below is a variation. The ready-made builder uses a names table, a Sy
 /td-tools-sequence
 
 In my open TouchDesigner project, build a Base COMP named DynamicGenerator with
-a td-tools extension declared network_generating=True. Custom page Items: Str
+a td-tools extension marked network_generating = True. Custom page Items: Str
 Names (default kick,snare,hat), pulse Apply, and an Item parameter sequence
 whose blocks hold a read-only Str Name and a Float Gain (0 to 1, default 1).
 Inside the COMP a child Base COMP named generated holds one Constant TOP per
@@ -52,7 +52,7 @@ A project with td-tools importable, a network pane open on an empty network, no 
 3. `comp.create(baseCOMP, 'generated')`, then `comp.par.reinitextensions.pulse()`.
 4. Wait about ten frames.
 
-For the reference build: `exec(open('PATH/TO/examples/build_0062_dynamic_generator.py').read())`, then `ref = Build(net, 'DynamicGeneratorRef')`.
+For the reference build: `exec(open('PATH/TO/examples/build_dynamic_generator.py').read())`, then `ref = Build(net, 'DynamicGeneratorRef')`.
 
 ## Expected behavior
 
@@ -89,11 +89,12 @@ Saving the component as a `.tox` and reopening it in a fresh project, then check
 net.op('DynamicGenerator').destroy()
 ```
 
-Package mode keeps the callback operators inside the COMP, so nothing else remains. Delete any scratch Text DAT. Do not save unless you want to keep the result.
+Package mode keeps the callback operators inside the COMP, so nothing else remains. Delete any scratch [Text DAT](https://docs.derivative.ca/Text_DAT). Do not save unless you want to keep the result.
 
 ## Portable example
 
-`examples/build_0062_dynamic_generator.py` builds the corresponding example, and `ExportTox(comp, path)` saves it as `DynamicGenerator.tox` without overwriting an existing file. Load it only as a `.tox`; it relies on `initextonstart` to start.
+The finished component is in the [example download](https://github.com/davispolito/td-tools-public/releases/download/v0.8.2/td-tools-snippets.zip).
+`examples/build_dynamic_generator.py` builds the corresponding example, and `ExportTox(comp, path)` saves it as `DynamicGenerator.tox` without overwriting an existing file. Load it only as a `.tox`; it relies on `initextonstart` to start.
 
 ## If a tool is missing
 
@@ -102,4 +103,4 @@ Package mode keeps the callback operators inside the COMP, so nothing else remai
 | No way to run Python in TouchDesigner | Write source and commands, label every TouchDesigner claim unchecked, ask you to paste the output. |
 | `td_tools` not importable | Stop. Point to [Installation](Installation). Install nothing. |
 | `CloneGuardError` | The COMP is, or has, an armed clone. Do not pass `clone_guard=False`; ask you. |
-| `TypeError` on `network_generating` | The installed td-tools predates the keyword. Stop and report the version; do not remove the safe pattern. |
+| `SequenceInitError` | Sequence work ran while the extension was still starting. Move it into `postInit`; do not remove `network_generating`. |

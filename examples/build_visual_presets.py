@@ -13,7 +13,7 @@ Without PyYAML the current-preset identity is kept in the COMP's storage.
 Use, in TouchDesigner (td_tools must be importable). In the Textport, replace
 the placeholder path with this file's path:
 
-    exec(open('PATH/TO/build_0062_visual_presets.py').read())
+    exec(open('PATH/TO/build_visual_presets.py').read())
     comp = Build(ui.panes.current.owner)      # builds in the network you are viewing
 
 Build() never saves the project and writes no preset. ExportTox(comp, path)

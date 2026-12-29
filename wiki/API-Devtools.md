@@ -6,7 +6,7 @@ to use TD's Python and the project's `typings/` folder. TouchDesigner's own
 editor support is described in the [TDI Library](https://docs.derivative.ca/TDI_Library)
 page.
 
-Source: [`src/td_tools/devtools.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.1/src/td_tools/devtools.py)
+Source: [`src/td_tools/devtools.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.2/src/td_tools/devtools.py)
 
 ```python
 from td_tools import devtools          # not re-exported from td_tools.__all__
@@ -567,7 +567,7 @@ Cleanup: the temporary folder is removed automatically.
   documentation; builds that do not parse as `YYYY.NNNNN` are not checked.
 - **One interpreter for the whole workspace.** Every run that has an
   interpreter replaces `python.defaultInterpreterPath`.
-- **Platforms.** The editor setup was checked on macOS. Windows is untested.
+- **Platforms.** The editor setup steps are written for macOS.
 
 Inspiration: workspace creation and stub deployment ideas from FunctionStore
 [VSCodeTools](https://functionstore.tools/docs/fns-vscodetools/). td-tools does

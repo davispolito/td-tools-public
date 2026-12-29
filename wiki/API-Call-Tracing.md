@@ -6,7 +6,7 @@ default. Lines go to TouchDesigner's
 [`debug()`](https://docs.derivative.ca/Td_Module), which prints to the
 [Textport](https://docs.derivative.ca/Textport).
 
-Source: [`src/td_tools/call_debug.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.1/src/td_tools/call_debug.py)
+Source: [`src/td_tools/call_debug.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.2/src/td_tools/call_debug.py)
 
 ```python
 from td_tools import set_call_debug, is_call_debug_enabled
@@ -76,7 +76,7 @@ Only names in `td_tools.call_debug.SUPPORTED_PUBLIC_CALLS` are traced. The regis
 | Group | Entries |
 |---|---|
 | `BaseEXT` | `__init__`, `GetPage`, `SuspendCallbacks`, `EnableStubs`, `DisableStubs`, `UpdateStubs`, five `dispatch_*` methods, six `Handle*` methods |
-| `ConfigLoaderEXT` | `__init__`, `onInitTD`, `postInit`, `Reload`, `SetupVSCode`, `onParVscodesetup`, `onParVscoderefresh`, `CurrentMode`, `StatePath`, `GetOpState`, `SetOpState`, `GetProjectState`, `SetProjectState` |
+| `ConfigLoaderEXT` | `__init__`, [`onInitTD`](https://docs.derivative.ca/Extensions), `postInit`, `Reload`, `SetupVSCode`, `onParVscodesetup`, `onParVscoderefresh`, `CurrentMode`, `StatePath`, `GetOpState`, `SetOpState`, `GetProjectState`, `SetProjectState` |
 | `NoNodeMixin` | `__init__`, four `Register*`, four `Deregister*`, four `Handle*` |
 | Presets | `PresetMixin` (6), `PresetLibrary` (10), `ParameterAdapter` (5), `ParameterTransaction` (8), `TableAdapter` (4), `TableTransaction` (8) |
 | Parameters | `ParTemplate` (5), `SeqTemplate` (2), `callbacks.*` decorators (6) |
@@ -90,7 +90,7 @@ Read the exact list in the source file. It is checked by an exact-inventory
 test (`tests/test_call_debug.py`).
 
 Not traced: property access, private helpers, `SetCallDebug`, the tracing
-functions themselves, PresetMixin hooks, generated Execute DAT code, your own
+functions themselves, PresetMixin hooks, generated [Execute DAT](https://docs.derivative.ca/Execute_DAT) code, your own
 callbacks, `td_mock`, the imported `ExtUtils` reference code,
 `stubs.eval_type_for_style`, and `stubs.StubsTransformer`.
 
@@ -196,7 +196,7 @@ exact-inventory test in `tests/test_call_debug.py`.
 
 ## Limits
 
-- Tracing shows that a public route started. It does not prove the call did
+- Tracing shows that a public route started. It does not show that the call did
   the right work. Keep normal assertions and checks in your project.
 - Only call entry is logged. There is no exit line, timing, or return value.
 - There are no levels, filters, or log files. This is not a logger.

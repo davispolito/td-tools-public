@@ -2,21 +2,21 @@
 
 Build a controller whose extension is called once per CHOP value change, including after a reinit.
 
-- Skill: [`skills/td-tools-nonode/SKILL.md`](https://github.com/davispolito/td-tools-public/blob/v0.8.1/skills/td-tools-nonode/SKILL.md)
-- Example build script: [`examples/build_0062_nonode_chop.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.1/examples/build_0062_nonode_chop.py) (public repository [`davispolito/td-tools-public`](https://github.com/davispolito/td-tools-public), tag `v0.8.1`)
+- Skill: [`skills/td-tools-nonode/SKILL.md`](https://github.com/davispolito/td-tools-public/blob/v0.8.2/skills/td-tools-nonode/SKILL.md)
+- Example build script: [`examples/build_nonode_chop.py`](https://github.com/davispolito/td-tools-public/blob/v0.8.2/examples/build_nonode_chop.py) (public repository [`davispolito/td-tools-public`](https://github.com/davispolito/td-tools-public), tag `v0.8.2`)
 - Previous: [Skill-presets](Skill-presets) · Next: [Skill-sequence](Skill-sequence)
 
-**About the prompt.** The prompt is a reproducible starting point, not a recorded session. Agent wording varies. The observable behavior under *Expected behavior* should not.
+Agents word and order their work differently each time. Judge the result by *Expected behavior*.
 
 ## Install and invoke
 
 ```sh
-git clone --depth 1 --branch v0.8.1 https://github.com/davispolito/td-tools-public.git
+git clone --depth 1 --branch v0.8.2 https://github.com/davispolito/td-tools-public.git
 mkdir -p .claude/skills
 cp -Rn td-tools-public/skills/td-tools-nonode .claude/skills/
 ```
 
-Use `.agents/skills/` for Codex, Cursor and Gemini CLI. `-n` keeps existing files. Invoke with `/td-tools-nonode` (Claude Code) or "Use the td-tools-nonode skill". Required tool: a way to run Python in your open TouchDesigner. Versions: td-tools v0.8.1, Python 3.11 or newer, TouchDesigner 2025.33550 on macOS. See [Installation](Installation).
+Use `.agents/skills/` for Codex, Cursor and Gemini CLI. `-n` keeps existing files. Invoke with `/td-tools-nonode` (Claude Code) or "Use the td-tools-nonode skill". Required tool: a way to run Python in your open TouchDesigner. Versions: td-tools v0.8.2, Python 3.11 or newer, TouchDesigner 2025.33550 on macOS. See [Installation](Installation).
 
 ## Copyable prompt
 
@@ -50,10 +50,10 @@ A project with td-tools importable, a network pane open on an empty network, no 
 1. `net = ui.panes.current.owner`
 2. `wrapper = net.create(baseCOMP, 'ChopNoNodeExample')`, after checking the name is free.
 3. `controller = wire_extension(wrapper, 'controller', 'ChopControllerExt', SOURCE)`. `SOURCE` is the extension from the skill.
-4. Inside `controller`: a Constant CHOP `signal` with `name0 = 'level'` and `value0 = 0`, and a Table DAT `state`.
+4. Inside `controller`: a [Constant CHOP](https://docs.derivative.ca/Constant_CHOP) `signal` with `name0 = 'level'` and `value0 = 0`, and a [Table DAT](https://docs.derivative.ca/Table_DAT) `state`.
 5. `controller.par.reinitextensions.pulse()`, then wait about six frames.
 
-For the reference build: `exec(open('PATH/TO/examples/build_0062_nonode_chop.py').read())`, then `ref = Build(net, 'ChopNoNodeExampleRef')`.
+For the reference build: `exec(open('PATH/TO/examples/build_nonode_chop.py').read())`, then `ref = Build(net, 'ChopNoNodeExampleRef')`.
 
 ## Expected behavior
 
@@ -89,11 +89,12 @@ Pulse `Reset` first so the counters start at zero. Compare increments, not absol
 net.op('ChopNoNodeExample').destroy()
 ```
 
-The helper COMP lives inside the wrapper, so this removes it too. NoNodeMixin never deletes its helper on its own, which is why the wrapper matters. Delete any scratch Text DAT. Do not save unless you want to keep the result.
+The helper COMP lives inside the wrapper, so this removes it too. NoNodeMixin never deletes its helper on its own, which is why the wrapper matters. Delete any scratch [Text DAT](https://docs.derivative.ca/Text_DAT). Do not save unless you want to keep the result.
 
 ## Portable example
 
-`examples/build_0062_nonode_chop.py` builds the corresponding example, and `ExportTox(wrapper, path)` saves it as `ChopNoNodeExample.tox` without overwriting an existing file. The helper is rebuilt by the extension's init, so a reloaded copy registers itself; if it does not, pulse Re-Init Extensions on `controller`.
+The finished component is in the [example download](https://github.com/davispolito/td-tools-public/releases/download/v0.8.2/td-tools-snippets.zip).
+`examples/build_nonode_chop.py` builds the corresponding example, and `ExportTox(wrapper, path)` saves it as `ChopNoNodeExample.tox` without overwriting an existing file. The helper is rebuilt by the extension's init, so a reloaded copy registers itself; if it does not, pulse Re-Init Extensions on `controller`.
 
 ## If a tool is missing
 

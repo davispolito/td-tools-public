@@ -15,7 +15,7 @@ Use this skill to give one COMP its own presets: save the current look under a n
 
 ## Requirements
 
-- td-tools v0.8.1 importable in TouchDesigner. Check: `import td_tools; print(td_tools.__file__)`. If it fails, stop and send the user to the [Installation page](https://github.com/davispolito/td-tools-public/wiki/Installation). td-tools is not on PyPI. **Never run `pip`, `uv` or any environment manager yourself.**
+- td-tools v0.8.2 importable in TouchDesigner. Check: `import td_tools; print(td_tools.__file__)`. `importlib.metadata.version('td-tools')` gives the version of an installed package. If it fails, stop and send the user to the [Installation page](https://github.com/davispolito/td-tools-public/wiki/Installation). td-tools is not on PyPI. **Never run `pip`, `uv` or any environment manager yourself.**
 - Python 3.11 or newer. Written for TouchDesigner 2025.33550 on macOS. Windows and other builds are not covered.
 - A way to run Python in the user's TouchDesigner (a tool you were given, or the user pasting into the Textport).
 - Optional: PyYAML from the `config` extra (`td-tools[config]`). With it the current preset survives a restart in `config.state.yaml`. Without it the identity stays in COMP storage and `Presetstatus` says so. If it is missing, tell the user; do not install it.
